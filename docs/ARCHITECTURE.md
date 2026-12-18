@@ -1,0 +1,18 @@
+# Architecture
+Approved: Java 25 / Spring Boot / Maven backend; Angular / TypeScript frontend; PostgreSQL; modular monolith. Choose compatible supported framework versions after inspecting tools; record choices. AI integration undecided (Spring AI versus direct SDK behind interface).
+## Repository
+backend/ (Maven wrapper, src/main/java/com/worthitai), frontend/ (Angular CLI), docs/, .agents/skills/, infra/ when needed. Package by feature: product, evaluation, marketplace, ai, valuation, common; user/security only when needed. Within features separate domain, application and infrastructure as useful; avoid needless layers. One deployable backend, no distributed services.
+## Pipeline
+1. Angular submits text or image and optional asking price/location.
+2. AI extraction for images/ambiguous text; precise structured text can bypass AI. Validate schema, allow user confirmation. Never invent specs.
+3. Java orchestrator selects provider by coverage and budget. Fetch sold and active evidence independently, parallel only when useful; bounded timeouts, retries, concurrency and fallback. Do not automatically call both providers.
+4. Normalize records, deduplicate by source ID and cautiously across sources; deterministic rules remove obvious mismatches. AI batches ambiguous titles/specs into ACCEPT/REJECT/REVIEW with reasons and IDs. Unknown or failed classification stays review; exclude review from core estimate.
+5. Java computes valuation from accepted comparable sold records only. Active asks are separate. Preserve source currency, price, shipping, date and provenance; never silently mix currencies or price types. Prefer last 30 days relative to evaluation date; explicit older fallback with reduced confidence. Best Offer actual price unknown unless verified. No arbitrary outlier removal without rationale.
+6. Java determines verdict and confidence from transparent versioned rules; AI optionally explains supplied facts and drafts negotiation text. No AI-generated prices. Template fallback.
+7. Angular shows evidence, uncertainty, partial results and alternatives; never present mocks as real.
+## Proposed contracts (review before implementation)
+POST /api/v1/evaluations (JSON text/structured product, optional asking price and location); separate multipart image extraction endpoint later. GET /api/v1/evaluations/{id} only when persistence/async needed. Use typed DTOs, Bean Validation, consistent problem responses. ProductSpec: category, brand, model, variant attributes, condition, currency, askingPrice, location, unknown fields. Comparable: provider, marketplace, externalId, title, URL, price, currency, shipping, soldAt, observedAt, priceType, condition, bestOffer flag, classification/reason. EvaluationResult: accepted count, median, quartiles, date window, confidence/reasons, verdict, active alternatives, source status, mock flag. Money uses BigDecimal, timestamps UTC. Missing prices not zero.
+## Persistence
+PostgreSQL approved; first mock slice can be stateless. Proposed later tables evaluation, comparable_snapshot, classification, provider_call_metric; retention and caching subject to rights. Flyway/JPA proposed, not mandatory until needed. Avoid storing raw screenshots by default.
+## Security and performance
+Server-only credentials via environment variables, ignored local secrets, no secrets in logs. Validate upload size/type, strip metadata where practical, do not fetch arbitrary user URLs. Treat listing text as untrusted prompt data. Restrict CORS, use request limits, sanitize outputs. Measure stage latency, p50/p95, cost, matching precision and coverage. Do not promise target latency before measurement.
