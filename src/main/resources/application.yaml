@@ -2,3 +2,8 @@ spring:
   application:
     name: WorthIt AI
 
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
