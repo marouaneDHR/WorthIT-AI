@@ -6,6 +6,15 @@ spring:
   autoconfigure:
     exclude:
       - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+  ai:
+    model:
+      chat: "${SPRING_AI_MODEL_CHAT:none}"
+    google:
+      genai:
+        api-key: "${GEMINI_API_KEY:}"
+        chat:
+          model: "${GEMINI_MODEL:gemini-3.5-flash-lite}"
+
 
 springdoc:
   api-docs:
