@@ -10,7 +10,7 @@ public class EvaluationService {
     private final BigDecimal high = new BigDecimal("4579.00");
     private final BigDecimal low = new BigDecimal("3978.00");
 
-    public EvaluationResponse evaluate(EvaluationRequest req){
+    public EvaluationResponse mockEvaluation(EvaluationRequest req){
         EvaluationResults verdict;
         BigDecimal price = req.askingPrice();
 
@@ -22,7 +22,7 @@ public class EvaluationService {
             verdict = EvaluationResults.WITHIN_RANGE;
         }
 
-        return new EvaluationResponse(true,"MAD",
+        return new EvaluationResponse(true,"USD",
                 low,
                 high,
                 verdict);

@@ -19,7 +19,7 @@ public class EvaluationController {
     }
 
     @PostMapping
-    public EvaluationResponse evaluateProduct(@Valid @RequestBody EvaluationRequest evaluationRequest) {
-        return evaluationService.evaluate(evaluationRequest);
+    public EvaluationResponse mockedProductionEvaluation(@Valid @RequestBody EvaluationRequest evaluationRequest) {
+        return evaluationService.mockEvaluation(evaluationRequest);
     }
 }

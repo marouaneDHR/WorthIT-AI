@@ -1,4 +1,7 @@
 spring:
+  ai:
+    model:
+      chat: none
   application:
     name: WorthIt AI
 
