@@ -12,6 +12,17 @@ spring:
 
 springdoc:
   api-docs:
-    enabled: false
+    enabled: true
   swagger-ui:
-    enabled: false
+    enabled: falseapl
+
+worthit:
+  marketplace:
+    soldgraph:
+      enabled: true
+      base-url: https://api.soldgraph.com
+      api-key: "${SOLDGRAPH_API_KEY:}"
+    compsapi:
+      enabled: true
+      base-url: https://api.compsapi.com
+      api-key: "${COMPSAPI_API_KEY:}"
